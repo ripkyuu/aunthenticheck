@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragon AuthentiCheck | Portal Verifikasi Resmi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+
+        .hero-section {
+            background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+        }
+
+        .scanner-box {
+            box-shadow: 0 20px 50px rgba(0, 102, 255, 0.15);
+            border: 1px solid #e2e8f0;
+        }
+
+        #reader {
+            border: none !important;
+            border-radius: 1.5rem !important;
+            overflow: hidden;
+            width: 100% !important;
+        }
+
+        #reader video {
+            object-fit: cover !important;
+            border-radius: 1.5rem !important;
+        }
+
+        /* Merapikan tombol bawaan library jika muncul */
+        #reader button {
+            background-color: #2563eb !important;
+            color: white !important;
+            padding: 10px 20px !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+            border: none !important;
+            cursor: pointer !important;
+            margin: 5px !important;
+        }
+
+        .status-card {
+            animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="py-6 px-8 flex justify-between items-center border-b border-slate-100 sticky top-0 bg-white/80 backdrop-blur-md z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04kM12 21.48l.342-1.333c.515-2.008 1.903-3.963 3.182-5.527m-7.043 0c1.279 1.564 2.667 3.519 3.182 5.527l.342 1.333"></path>
+                </svg>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-slate-800 uppercase">AuthentiCheck</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <a href="#" class="hover:text-blue-600 transition-colors">Produk</a>
+            <a href="#" class="hover:text-blue-600 transition-colors">Keamanan</a>
+            <a href="#" class="text-blue-600">Verifikasi</a>
+        </div>
+    </nav>
+
+    <section class="hero-section pt-12 pb-20 px-6">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8">
+                <div class="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]">
+                    Official Paragon Safety Portal
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1]">
+                    Keaslian Produk <br><span class="text-blue-600">Prioritas Kami.</span>
+                </h1>
+                <p class="text-lg text-slate-500 leading-relaxed max-w-lg">
+                    Gunakan scanner pintar untuk memastikan produk kosmetik Anda terdaftar dalam buku besar Blockchain Paragon yang tidak dapat dimanipulasi.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm italic">Produk Terverifikasi</h4>
+                            <p class="text-xs text-slate-400">Menjamin kandungan bahan sesuai standar keamanan BPOM dan Paragon.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm italic">Enkripsi Blockchain</h4>
+                            <p class="text-xs text-slate-400">Identitas digital produk dilindungi oleh teknologi kriptografi mutakhir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanner Container -->
+            <div class="relative">
+                <div class="scanner-box bg-white rounded-[3rem] p-8 lg:p-10">
+                    <div id="scan-ui">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-extrabold text-slate-900">Pindai Barcode Produk</h2>
+                            <p class="text-slate-400 text-sm mt-1">Arahkan kamera belakang ke kode QR di kemasan</p>
+                        </div>
+
+                        <div id="reader-container" class="min-h-[350px] bg-slate-50 rounded-[2.5rem] border-2 border-dashed border-slate-200 overflow-hidden relative shadow-inner">
+                            <div id="reader"></div>
+                            
+                            <!-- Loading / Placeholder -->
+                            <div id="loading-scanner" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-10">
+                                <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Menginisialisasi Kamera...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verification Result Display -->
+                    <div id="result-view" class="hidden status-card">
+                        <div id="result-card" class="p-8 rounded-[2.5rem] border-2 flex flex-col items-center">
+                            <div id="result-icon" class="mb-6 scale-125"></div>
+                            <h3 id="result-title" class="text-2xl font-extrabold mb-2"></h3>
+                            <p id="result-desc" class="text-sm text-slate-500 text-center mb-8 px-4"></p>
+
+                            <div id="data-display" class="w-full bg-white rounded-3xl p-6 border border-slate-100 shadow-sm space-y-4">
+                                <div>
+                                    <p class="text-[10px] font-bold text-slate-300 uppercase tracking-widest mb-1">Nama Produk</p>
+                                    <p id="p-name" class="text-base font-bold text-slate-800"></p>
+                                </div>
+                                <div class="pt-4 border-t border-slate-100">
+                                    <p class="text-[10px] font-bold text-blue-400 uppercase tracking-widest mb-1">Blockchain Serial</p>
+                                    <p id="p-serial" class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-3 py-2 rounded-xl inline-block mt-1"></p>
+                                </div>
+                            </div>
+
+                            <button onclick="location.reload()" class="w-full mt-8 py-4 bg-slate-900 text-white rounded-[1.5rem] font-bold hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl active:scale-[0.98]">
+                                Verifikasi Produk Lain
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-slate-50 bg-white text-center">
+        <p class="text-[10px] text-slate-300 font-bold uppercase tracking-[0.5em]">AuthentiCheck System © 2024 Paragon Group</p>
+    </footer>
+
+    <script>
+        // Database Produk (Simulasi Ledger Blockchain)
+        const BLOCKCHAIN_DB = {
+            "PRG-WRD-001": {
+                name: "Wardah Exclusive Matte Lip Cream",
+                serial: "BC-SN-2024-W192-ALPHA"
+            },
+            "PRG-EMN-005": {
+                name: "Emina Bright Stuff Face Wash",
+                serial: "BC-SN-2024-E588-BETA"
+            }
+        };
+
+        function onScanSuccess(decodedText) {
+            // Berhenti setelah scan berhasil
+            Html5QrcodeScanner.stop().then(() => {
+                document.getElementById('scan-ui').classList.add('hidden');
+                document.getElementById('result-view').classList.remove('hidden');
+
+                const card = document.getElementById('result-card');
+                const icon = document.getElementById('result-icon');
+                const title = document.getElementById('result-title');
+                const desc = document.getElementById('result-desc');
+                const product = BLOCKCHAIN_DB[decodedText];
+
+                if (product) {
+                    // Tampilan ASLI
+                    card.className = "p-8 rounded-[2.5rem] border-2 border-emerald-100 bg-emerald-50/30 flex flex-col items-center";
+                    icon.innerHTML = '<div class="w-20 h-20 bg-emerald-500 text-white rounded-full flex items-center justify-center shadow-2xl shadow-emerald-200"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg></div>';
+                    title.innerText = "Produk Asli";
+                    title.className = "text-3xl font-extrabold text-emerald-800 mb-2";
+                    desc.innerText = "Produk ini terdaftar secara sah di sistem Blockchain Paragon.";
+                    document.getElementById('p-name').innerText = product.name;
+                    document.getElementById('p-serial').innerText = product.serial;
+                } else {
+                    // Tampilan PALSU
+                    card.className = "p-8 rounded-[2.5rem] border-2 border-red-100 bg-red-50/30 flex flex-col items-center";
+                    icon.innerHTML = '<div class="w-20 h-20 bg-red-500 text-white rounded-full flex items-center justify-center shadow-2xl shadow-red-200"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M6 18L18 6M6 6l12 12"></path></svg></div>';
+                    title.innerText = "Produk Tidak Sah";
+                    title.className = "text-3xl font-extrabold text-red-800 mb-2";
+                    desc.innerText = "Waspada! Identitas produk ini tidak ditemukan dalam catatan resmi kami.";
+                    document.getElementById('data-display').classList.add('hidden');
+                }
+            });
+        }
+
+        async function initRealTimeScanner() {
+            const qrReader = new Html5Qrcode("reader");
+            window.Html5QrcodeScanner = qrReader;
+
+            const config = { 
+                fps: 20, 
+                qrbox: { width: 250, height: 250 },
+                aspectRatio: 1.0 
+            };
+
+            try {
+                // Prioritaskan Kamera Belakang (environment)
+                await qrReader.start(
+                    { facingMode: "environment" }, 
+                    config, 
+                    onScanSuccess
+                );
+                document.getElementById('loading-scanner').classList.add('hidden');
+            } catch (err) {
+                console.warn("Mencoba kamera depan karena kamera belakang tidak ditemukan...");
+                try {
+                    await qrReader.start({ facingMode: "user" }, config, onScanSuccess);
+                    document.getElementById('loading-scanner').classList.add('hidden');
+                } catch (fatalErr) {
+                    document.getElementById('loading-scanner').innerHTML = `
+                        <div class="px-6 text-center">
+                            <p class="text-red-500 font-bold mb-2">Akses Kamera Gagal</p>
+                            <p class="text-xs text-slate-400">Pastikan Anda telah memberikan izin kamera pada browser Anda.</p>
+                            <button onclick="location.reload()" class="mt-4 text-blue-600 font-bold underline">Coba Lagi</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Inisialisasi otomatis saat halaman selesai dimuat
+        window.addEventListener('load', initRealTimeScanner);
+    </script>
+</body>
+</html>
